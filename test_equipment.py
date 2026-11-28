@@ -1,5 +1,5 @@
 from LabEquipment import (
-    Laptop,
+    StudyLaptop,
     ArduinoKit,
     Calculator,
     Projector,
@@ -8,7 +8,7 @@ from LabEquipment import (
 )
 
 # Create six different equipment objects
-laptop = Laptop("E001", "Study Laptop", "Good")
+laptop = StudyLaptop("E001", " HP Study Laptop", "Good")
 arduino = ArduinoKit("E002", "Arduino Kit", 25)
 calculator = Calculator("E003", "Casio Calculator", "Scientific")
 projector = Projector("E004", "Classroom Projector", "HDMI")
