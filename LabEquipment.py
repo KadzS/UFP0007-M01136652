@@ -128,29 +128,6 @@ class Projector(LabEquipment):
         return f"{super().get_info()} | Connection type: {self.__connection_type}"
     
 
-class AudioRecorder(LabEquipment):
-    def __init__(self, equipment_id, name, recording_format):
-        super().__init__(equipment_id, name)
-        self.__record_format = ""
-        self.set_recording_format(recording_format)
-
-    def get_recording_format(self):
-        return self.__recording_format
-
-    def set_recording_format(self, recording_format):
-        valid_types = ["MP3", "WAV", "AAC"]
-
-        if recording_format not in valid_types:
-            raise ValueError("Format type must be MP3, WAV or AAC")
-        self.__recording_format = recording_format
-
-    def get_type(self):
-        return "Audio Recorder"
-
-    def get_info(self):
-        return f"{super().get_info()} | Recording format: {self.__recording_format}"
-    
-
 class Cable(LabEquipment):
     def __init__(self, equipment_id, name, connection_type):
         super().__init__(equipment_id, name)

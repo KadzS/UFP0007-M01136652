@@ -12,7 +12,6 @@ laptop = StudyLaptop("E001", " HP Study Laptop", "Good")
 arduino = ArduinoKit("E002", "Arduino Kit", 25)
 calculator = Calculator("E003", "Casio Calculator", "Scientific")
 projector = Projector("E004", "Classroom Projector", "HDMI")
-recorder = AudioRecorder("E005", "Voice Recorder", "MP3")
 cable = Cable("E006", "HDMI Cable", "HDMI")
 
 # Store all equipment in one list
@@ -21,7 +20,6 @@ equipment_list = [
     arduino,
     calculator,
     projector,
-    recorder,
     cable
 ]
 
