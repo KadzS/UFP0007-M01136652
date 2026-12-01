@@ -1,0 +1,4 @@
+Equipment ID,Name,Type,Extra Detail,Available
+P001,Projector,Projector,HDMI,True
+AK004,Arduino Kit,Arduino Kit,25,True
+C001,Cable,Cable,Ethernet,False

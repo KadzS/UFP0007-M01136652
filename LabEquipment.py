@@ -36,7 +36,6 @@ class LabEquipment:
 
         return f"{self._equipment_id}: {self._name} ({status})"
 
-
 class StudyLaptop(LabEquipment):
     def __init__(self, equipment_id, name, battery_status):
         super().__init__(equipment_id, name)
@@ -58,7 +57,6 @@ class StudyLaptop(LabEquipment):
 
     def get_info(self):
         return f"{super().get_info()} | Battery status: {self.__battery_status}"
-    
 
 class ArduinoKit(LabEquipment):
     def __init__(self, equipment_id, name, component_count):
@@ -81,7 +79,6 @@ class ArduinoKit(LabEquipment):
     def get_info(self):
         return f"{super().get_info()} | Component count: {self.__component_count}"
     
-
 class Calculator(LabEquipment):
     def __init__(self, equipment_id, name, calculator_type):
         super().__init__(equipment_id, name)
@@ -104,7 +101,6 @@ class Calculator(LabEquipment):
     def get_info(self):
         return f"{super().get_info()} | Calculator type: {self.__calculator_type}"
     
-
 class Projector(LabEquipment):
     def __init__(self, equipment_id, name, connection_type):
         super().__init__(equipment_id, name)
@@ -127,7 +123,6 @@ class Projector(LabEquipment):
     def get_info(self):
         return f"{super().get_info()} | Connection type: {self.__connection_type}"
     
-
 class Cable(LabEquipment):
     def __init__(self, equipment_id, name, connection_type):
         super().__init__(equipment_id, name)

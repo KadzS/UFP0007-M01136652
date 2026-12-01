@@ -6,7 +6,7 @@ class Loan:
             self.__student_name = student_name
             self.__loan_date = loan_date
             self.__return_date = return_date
-            self.__returned = None
+            self.__returned = False
 
             self.set_student_name(student_name)
 

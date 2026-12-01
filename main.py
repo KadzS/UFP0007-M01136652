@@ -4,18 +4,18 @@ from LabEquipment import (
     ArduinoKit,
     Calculator,
     Projector,
-    Cable,
-)
+    Cable, )
 
 from loan import Loan
 from datetime import date, datetime
+import csv
 
 equipment_list = []
 loan_list = []
 next_loan_id = 1
 
 def display_menu():
-    print("Welcome to the Lab Equipment Loan Management System")
+    print("==== Lab Equipment Loan Management System ====")
     print("1. View all equipment")
     print("2. Search for equipment")
     print("3. Loan equipment")
@@ -39,10 +39,9 @@ def add_equipment():
         choice = input("Enter your choice (1-7): ")
 
         if choice == "7":
-                    return
-        
+             return
         if choice not in ["1", "2", "3", "4", "5", "6"]:
-             print("Invalid equipment choice. Please try again.")
+             print("Invalid choice. Please try again.")
              return
 
         equipment_id = input("Enter equipment ID: ").strip()
@@ -50,11 +49,10 @@ def add_equipment():
 
         if not equipment_id or not name:
             print("Equipment ID and name cannot be empty.")
-            return
-    
+            return 
         for item in equipment_list:
             if item.get_equipment_id() == equipment_id:
-                print("Equipment ID already exists. Please try another ID.")
+                print("Equipment ID already exists.")
                 return
 
         try:
@@ -83,7 +81,7 @@ def add_equipment():
 
             equipment_list.append(equipment)
 
-            print("Equipment has been added.")
+            print("Equipment has been added succesfully.")
             print(equipment.get_info())
 
         except ValueError as error:
@@ -94,8 +92,8 @@ def view_equipment():
      print("==== All Lab Equipment ====")
 
      if not equipment_list:
-          print("No equipment has been added.")
-
+          print("No equipment available.")
+          return
      for equipment in equipment_list:
           print(equipment.get_info())
           print("------------------------")
@@ -103,13 +101,11 @@ def view_equipment():
 def search_equipment():
     print()
     print("==== Search for Equipment ====")
+    equipment_id = input("Enter the equipment ID to search: ").strip()
 
     if not equipment_list:
         print("No equipment is available to search.")
-        return
-
-    equipment_id = input("Enter the equipment ID to search: ").strip()
-
+        return 
     for equipment in equipment_list:
         if equipment.get_equipment_id() == equipment_id:
             print("Equipment has been found.")
@@ -121,13 +117,11 @@ def search_equipment():
 def remove_equipment():
     print()
     print("==== Remove Equipment ====")
+    equipment_id = input("Enter the equipment ID to remove: ").strip()
 
     if not equipment_list:
         print("No equipment is available to be removed.")
-        return
-
-    equipment_id = input("Enter the equipment ID to remove: ").strip()
-
+        return 
     for equipment in equipment_list:
         if equipment.get_equipment_id() == equipment_id:
             equipment_list.remove(equipment)
@@ -139,16 +133,13 @@ def remove_equipment():
 def update_equipment():
      print()
      print("==== Update Equipment ====")
+     equipment_id = input("Enter equipment ID to update: ").strip()
 
      if not equipment_list:
           print("No equipment is available to update.")
-          return
-
-     equipment_id = input("Enter equipment ID to update: ").strip()
-
+          return 
      for equipment in equipment_list:
-          if equipment.get_equipment_id() == equipment_id:
-
+          if equipment.get_equipment_id() == equipment_id: 
                print("Equipment found: ")
                print(equipment.get_info())
 
@@ -159,9 +150,8 @@ def update_equipment():
                     print("Equipment name has been updated.")
                     print(equipment.get_info())
 
-               except ValueError as errr:
-                    print("Error:", error)
-
+               except ValueError as error:
+                    print("Error:", error) 
                return
 
           print("Equipment ID not found.")
@@ -171,23 +161,19 @@ def loan_equipment():
 
      print()
      print("==== Loan Equipment ====")
-
-     if not equipment_list:
-          print("No equipment is available.")
-          return
-
      equipment_id = input("Enter equipment ID: ").strip()
      equipment_found = None
 
+     if not equipment_list:
+          print("Equipment is on loan.")
+          return 
      for equipment in equipment_list:
           if equipment.get_equipment_id() == equipment_id:
              equipment_found = equipment
-             break
-
+             break 
      if equipment_found is None:
           print("Equipment ID not found.")
-          return
-
+          return 
      if not equipment_found.is_available():
           print("This equipment is already on loan.")
           return
@@ -199,7 +185,7 @@ def loan_equipment():
           return
 
      loan_date = date.today()
-     return_date = input("Enter expected return date in the format (DD-MM-YYYY): ").strip()
+     return_date = input("Enter expected return date (DD-MM-YYYY): ").strip()
 
      try:
           return_date = datetime.strptime(return_date, "%d-%m-%Y").date()
@@ -209,11 +195,7 @@ def loan_equipment():
                return
 
           loan = Loan(
-              next_loan_id,
-              equipment_id,
-              student_name,
-              loan_date.isoformat(),
-              return_date
+              next_loan_id, equipment_id, student_name, loan_date.isoformat(), return_date
          )
 
           loan_list.append(loan)
@@ -230,20 +212,17 @@ def loan_equipment():
 def return_equipment():
      print()
      print("==== Return Equipment ====")
+     equipment_id = input("Enter equipment ID: ").strip()
 
      if not loan_list:
           print("There are no loan records found.")
-          return
-
-     equipment_id = input("Enter equipment ID: ").strip()
-
+          return 
      for loan in loan_list:
           if loan.get_equipment_id() == equipment_id:
 
-               if loan.get_returned() is True:
-                    print("This equipment has already been returned.")
-                    return
-
+               if loan.get_returned():
+                    print("Equipment has already been returned.")
+                    return 
                for equipment in equipment_list:
                     if equipment.get_equipment_id() == equipment_id:
                         equipment.set_available(True)
@@ -260,8 +239,7 @@ def view_loans():
 
      if not loan_list:
           print("No loan records are available")
-          return
-
+          return 
      for loan in loan_list:
           loan_info = loan.get_info()
 
@@ -276,13 +254,124 @@ def view_loans():
           print("Loan Date:", loan_info["Loan Date"])
           print("Return Date:", loan_info["Return Date"])
           print("Status:", status)
-          print("----------------------")
-                    
+          print("-------------------------------------")
+
+def save_equipment():
+     print("Saving", len(equipment_list), "items")
+
+     with open("equipment.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+
+        writer.writerow(["Equipment ID", "Name", "Type", "Extra Detail", "Available"])
+        
+        for equipment in equipment_list:
+             equipment_type = equipment.get_type()
+             detail = ""
+
+             if equipment.get_type() == "Study Laptop":
+                  detail = equipment.get_battery_status()
+             elif equipment.get_type() == "Arduino Kit":
+                  detail = equipment.get_component_count()
+             elif equipment.get_type() == "Calculator":
+                  detail = equipment.get_calculator_type()
+             elif equipment.get_type() == "Projector" or equipment.get_type() == "Cable":
+                  detail = equipment.get_connection_type()
+
+             writer.writerow(
+                  [equipment.get_equipment_id(),
+                   equipment.get_name(),
+                   equipment.get_type(),
+                   detail,
+                   equipment.is_available()])
+             
+     print("Equipment data has been saved.")
+
+def load_loans():
+     try:
+          with open("loans.csv", "r", newline="") as file:
+               reader = csv.DictReader(file)
+
+               for row in reader:
+                    loan_id = int(row["Loan ID"])
+                    equipment_id = row["Equipment ID"]
+                    student_name = row["Student Name"]
+                    loan_date = row["Loan Date"]
+                    return_date = row["Return Date"]
+                    returned = row["Returned"] == "True"
+
+                    loan = Loan(loan_id, equipment_id, student_name, loan_date, return_date)
+                    if returned:
+                         loan.mark_returned()
+
+                    loan_list.append(loan)
+
+          print("Loan data has been loaded.")
+
+     except FileNotFoundError:
+          print("No saved loan records were found.")
+
+def save_loans():
+     print("Saving", len(loan_list), "loan records")
+
+     with open("loans.csv", "w", newline="") as file:
+          writer = csv.writer(file)
+
+          writer.writerow(["Loan ID", "Equipment ID", "Student Name", "Loan Date", "Return Date", "Returned"])
+
+          for loan in loan_list:
+               loan_info = loan.get_info()
+
+               writer. writerow([
+                    loan_info["Loan ID"],
+                    loan_info["Equipment ID"],
+                    loan_info["Student Name"],
+                    loan_info["Loan Date"],
+                    loan_info["Return Date"],
+                    loan.get_returned()  ])
+
+               print("Loan data has been saved.")
+
+def load_equipment():
+     try:
+          with open("equipment.csv", "r", newline="") as file:
+             reader = csv.DictReader(file)
+
+             for row in reader:
+                  equipment_id = row["Equipment ID"]
+                  name = row["Name"]
+                  equipment_type = row["Type"]
+                  extra_detail = row["Extra Detail"]
+
+                  if equipment_type == " Study Laptop":
+                       equipment = StudyLaptop(equipment_id, name, extra_detail)
+                  elif equipment_type == "Arduino Kit":
+                        equipment = ArduinoKit(equipment_id, name, int(extra_detail))
+                  elif equipment_type == "Calculator":
+                        equipment = Calculator(equipment_id, name, extra_detail)
+                  elif equipment_type == "Projector":
+                        equipment = Projector(equipment_id, name, extra_detail)
+                  elif equipment_type == "Cable":
+                        equipment = Cable(equipment_id, name, extra_detail)
+                  else:
+                       equipment = LabEquipment(equipment_id, name)
+
+                  equipment.set_available(row["Available"] == "True")
+
+                  equipment_list.append(equipment)
+
+             print("Equipment data has been loaded.")
+
+     except FileNotFoundError:
+          print("No saved equipment was found.")
+                                           
 def main():
+     load_equipment()
+     load_loans()
+     
      while True:
           display_menu()
 
-          choice = input("Enter your choice (1-8): ")
+          choice = input("Enter your choice (1-9): ")
 
           if choice == "1":
                view_equipment()
@@ -309,6 +398,8 @@ def main():
                update_equipment()
 
           elif choice == "9":
+               save_equipment()
+               save_loans()
                print("Thank you for using this system.")
                break
 
