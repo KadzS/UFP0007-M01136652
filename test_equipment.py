@@ -1,16 +1,13 @@
 from LabEquipment import (
     StudyLaptop,
     ArduinoKit,
-    Calculator,
     Projector,
-    AudioRecorder,
     Cable
 )
 
 # Create six different equipment objects
 laptop = StudyLaptop("E001", " HP Study Laptop", "Good")
 arduino = ArduinoKit("E002", "Arduino Kit", 25)
-calculator = Calculator("E003", "Casio Calculator", "Scientific")
 projector = Projector("E004", "Classroom Projector", "HDMI")
 cable = Cable("E006", "HDMI Cable", "HDMI")
 
@@ -18,7 +15,6 @@ cable = Cable("E006", "HDMI Cable", "HDMI")
 equipment_list = [
     laptop,
     arduino,
-    calculator,
     projector,
     cable
 ]

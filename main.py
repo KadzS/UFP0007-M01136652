@@ -2,7 +2,6 @@ from LabEquipment import (
     LabEquipment, 
     StudyLaptop,
     ArduinoKit,
-    Calculator,
     Projector,
     Cable, )
 
@@ -30,17 +29,16 @@ def add_equipment():
         print()
         print("1. Study Laptop")
         print("2. Arduino Kit")
-        print("3. Calculator")
-        print("4. Projector")
-        print("5. Cable")
-        print("6. Other Equipment")
-        print("7. Back to Main Menu")
+        print("3. Projector")
+        print("4. Cable")
+        print("5. Other Equipment")
+        print("6. Back to Main Menu")
 
-        choice = input("Enter your choice (1-7): ")
+        choice = input("Enter your choice (1-6): ")
 
-        if choice == "7":
+        if choice == "6":
              return
-        if choice not in ["1", "2", "3", "4", "5", "6"]:
+        if choice not in ["1", "2", "3", "4", "5"]:
              print("Invalid choice. Please try again.")
              return
 
@@ -65,14 +63,10 @@ def add_equipment():
                 equipment = ArduinoKit(equipment_id, name, component_count)
 
             elif choice == "3":
-                calculator_type = input("Enter calculator type (Scientific, Standard): ")
-                equipment = Calculator(equipment_id, name, calculator_type)
-
-            elif choice == "4":
                 connection_type = input("Enter connection type (HDMI, VGA, Wireless): ")
                 equipment = Projector(equipment_id, name, connection_type)
 
-            elif choice == "5":
+            elif choice == "4":
                 connection_type = input("Enter connection type (HDMI, USB, Ethernet, VGA): ")
                 equipment = Cable(equipment_id, name, connection_type)
 
@@ -272,8 +266,6 @@ def save_equipment():
                   detail = equipment.get_battery_status()
              elif equipment.get_type() == "Arduino Kit":
                   detail = equipment.get_component_count()
-             elif equipment.get_type() == "Calculator":
-                  detail = equipment.get_calculator_type()
              elif equipment.get_type() == "Projector" or equipment.get_type() == "Cable":
                   detail = equipment.get_connection_type()
 
@@ -346,9 +338,7 @@ def load_equipment():
                        equipment = StudyLaptop(equipment_id, name, extra_detail)
                   elif equipment_type == "Arduino Kit":
                         equipment = ArduinoKit(equipment_id, name, int(extra_detail))
-                  elif equipment_type == "Calculator":
-                        equipment = Calculator(equipment_id, name, extra_detail)
-                  elif equipment_type == "Projector":
+                  elif equipment_type == "Projector": 
                         equipment = Projector(equipment_id, name, extra_detail)
                   elif equipment_type == "Cable":
                         equipment = Cable(equipment_id, name, extra_detail)

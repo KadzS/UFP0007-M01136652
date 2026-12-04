@@ -79,28 +79,6 @@ class ArduinoKit(LabEquipment):
     def get_info(self):
         return f"{super().get_info()} | Component count: {self.__component_count}"
     
-class Calculator(LabEquipment):
-    def __init__(self, equipment_id, name, calculator_type):
-        super().__init__(equipment_id, name)
-        self.__calculator_type = "" 
-        self.set_calculator_type(calculator_type)
-
-    def get_calculator_type(self):
-        return self.__calculator_type
-
-    def set_calculator_type(self, calculator_type):
-        valid_types = ["Scientific", "Standard"]
-
-        if calculator_type not in valid_types:
-            raise ValueError("Calculator type must be Scientific or Standard")
-        self.__calculator_type = calculator_type
-
-    def get_type(self):
-        return "Calculator"
-
-    def get_info(self):
-        return f"{super().get_info()} | Calculator type: {self.__calculator_type}"
-    
 class Projector(LabEquipment):
     def __init__(self, equipment_id, name, connection_type):
         super().__init__(equipment_id, name)
