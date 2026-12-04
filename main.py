@@ -334,7 +334,7 @@ def load_equipment():
                   equipment_type = row["Type"]
                   extra_detail = row["Extra Detail"]
 
-                  if equipment_type == " Study Laptop":
+                  if equipment_type == "Study Laptop":
                        equipment = StudyLaptop(equipment_id, name, extra_detail)
                   elif equipment_type == "Arduino Kit":
                         equipment = ArduinoKit(equipment_id, name, int(extra_detail))
