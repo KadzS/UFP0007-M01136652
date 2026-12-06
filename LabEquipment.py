@@ -53,7 +53,7 @@ class StudyLaptop(LabEquipment):
         self.__battery_status = battery_status
 
     def get_type(self):
-        return "Laptop"
+        return " Study Laptop"
 
     def get_info(self):
         return f"{super().get_info()} | Battery status: {self.__battery_status}"

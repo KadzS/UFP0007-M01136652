@@ -1,2 +1,4 @@
 Equipment ID,Name,Type,Extra Detail,Available
-SL001,HP Study Laptop,Equipment,,True
+SL001,Dell Study Laptop,Equipment,,True
+P001,Epson Projector,Projector,HDMI,False
+AK004,Arduino Kit 4,Arduino Kit,25,True

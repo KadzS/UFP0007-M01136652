@@ -118,6 +118,11 @@ def remove_equipment():
         return 
     for equipment in equipment_list:
         if equipment.get_equipment_id() == equipment_id:
+
+            if not equipment.is_available():
+                print("This equipment is currently on loan and cannot be removed.")
+                return
+            
             equipment_list.remove(equipment)
             print("Equipment has been removed.")
             return
@@ -215,8 +220,7 @@ def return_equipment():
           if loan.get_equipment_id() == equipment_id:
 
                if loan.get_returned():
-                    print("Equipment has already been returned.")
-                    return 
+                    continue
                for equipment in equipment_list:
                     if equipment.get_equipment_id() == equipment_id:
                         equipment.set_available(True)
@@ -321,7 +325,7 @@ def save_loans():
                     loan_info["Return Date"],
                     loan.get_returned()  ])
 
-               print("Loan data has been saved.")
+          print("Loan data has been saved.")
 
 def load_equipment():
      try:

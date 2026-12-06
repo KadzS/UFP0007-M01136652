@@ -2,3 +2,5 @@ Loan ID,Equipment ID,Student Name,Loan Date,Return Date,Returned
 1,C001,Abdi Musa,2026-12-01,2026-12-12,False
 1,SL001,James Smith,2026-12-04,2026-12-12,True
 2,AK001,Jane Smith,2026-12-04,2026-12-12,True
+1,P001,Rita Amuk,2026-12-06,2026-12-12,True
+2,P001,Siham Abdi,2026-12-06,2026-12-12,False
